@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل أفلام مارفل: وش أشوف قبل الفلم؟</title>
+<meta name="claude:search" content="دليل بسيط لأفلام مارفل من كل العوالم: MCU وإكس مين من فوكس وسبايدرمان وسوني وأفلام قديمة. تختار الفلم ويعرض لك الأفلام والمسلسلات اللي لازم تشوفها قبله مرتبة. يشبه أدلة ترتيب مشاهدة مارفل.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap">
+<style>
+:root{--bg:#f6f4f0;--card:#fff;--tx:#1b1b1f;--mu:#6b6b75;--ac:#d4202a;--bd:#e3e0da;--ok:#0f7b4a;--op:#8a6a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121216;--card:#1c1c22;--tx:#f0f0f3;--mu:#a0a0ac;--ac:#ff4d57;--bd:#2f2f38;--ok:#4cd694;--op:#e6c04d}}
+:root[data-theme="dark"]{--bg:#121216;--card:#1c1c22;--tx:#f0f0f3;--mu:#a0a0ac;--ac:#ff4d57;--bd:#2f2f38;--ok:#4cd694;--op:#e6c04d}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,Tahoma,Arial,sans-serif;line-height:1.6}
+.w{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:1.5rem;margin:6px 0}
+.sub{color:var(--mu);margin:0 0 14px;font-size:.95rem}
+input{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:5px 12px;border-radius:99px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px;max-height:300px;overflow-y:auto;padding:2px}
+.m{text-align:right;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 10px;font:inherit;cursor:pointer;direction:ltr}
+.m small{display:block;color:var(--mu)}
+.m.on{border-color:var(--ac);outline:2px solid var(--ac)}
+.res{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:16px}
+.res h2{margin:0 0 4px;font-size:1.2rem;direction:ltr;text-align:right}
+.note{background:var(--bg);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:.9rem}
+h3{font-size:1rem;margin:16px 0 6px}
+.req{color:var(--ok)}.opt{color:var(--op)}
+.it{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--bd);cursor:pointer}
+.it b{direction:ltr;unicode-bidi:isolate}
+.it span{color:var(--mu);font-size:.85rem}
+.tag{font-size:.7rem;border:1px solid var(--bd);border-radius:6px;padding:0 5px}
+.n{color:var(--mu);font-size:.8rem;display:block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+button.b{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.sw label{font-size:.9rem;cursor:pointer}
+footer{color:var(--mu);font-size:.8rem;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🎬 دليل مارفل: وش أشوف قبل الفلم؟</h1>
+<p class="sub">اختر أي فلم من أي عالم، ويطلع لك اللي لازم تتابعه قبله بالترتيب.</p>
+<input id="q" type="search" placeholder="ابحث عن فلم... (مثال: Endgame)" dir="auto">
+<div class="chips" id="chips"></div>
+<div class="list" id="list"></div>
+<div id="out"></div>
+<footer>آخر تحديث: ديسمبر 2026. المسلسلات مذكورة فقط لما تكون ضرورية للقصة. متطلبات Avengers: Doomsday توقعات وليست رسمية.</footer>
+</div>
+<script>
+// [id, عنوان, سنة, عالم, لازم, يفضل, ملاحظة, نوع(s=مسلسل)]
+var D=[
+['i1','Iron Man',2008,'mcu',[],[]],
+['hulk','The Incredible Hulk',2008,'mcu',[],[],'أقل أفلام MCU ارتباطاً؛ ظهور روس فيه يهم لاحقاً في Brave New World.'],
+['i2','Iron Man 2',2010,'mcu',['i1'],['hulk']],
+['th','Thor',2011,'mcu',[],[]],
+['c1','Captain America: The First Avenger',2011,'mcu',[],[]],
+['av','The Avengers',2012,'mcu',['i1','th','c1'],['hulk','i2']],
+['i3','Iron Man 3',2013,'mcu',['av'],[]],
+['th2','Thor: The Dark World',2013,'mcu',['th','av'],[],'ضعيف ويمكن تتخطاه، لكن فيه تعريف حجر الإيثر.'],
+['tws','Captain America: The Winter Soldier',2014,'mcu',['c1','av'],[]],
+['gg','Guardians of the Galaxy',2014,'mcu',[],[]],
+['ul','Avengers: Age of Ultron',2015,'mcu',['av','tws'],['i3','th2']],
+['am','Ant-Man',2015,'mcu',[],['ul']],
+['cw','Captain America: Civil War',2016,'mcu',['tws','ul'],['am']],
+['ds','Doctor Strange',2016,'mcu',[],[]],
+['gg2','Guardians of the Galaxy Vol. 2',2017,'mcu',['gg'],[]],
+['hc','Spider-Man: Homecoming',2017,'mcu',['cw'],['av']],
+['rag','Thor: Ragnarok',2017,'mcu',['th','ul'],['hulk','th2','ds']],
+['bp','Black Panther',2018,'mcu',['cw'],[]],
+['iw','Avengers: Infinity War',2018,'mcu',['rag','bp','ds','gg2','hc','cw'],['am','th2','i3']],
+['amw','Ant-Man and the Wasp',2018,'mcu',['am','cw'],[],'شاهده بعد Infinity War لأن أحداثه بالتزامن معه.'],
+['cm','Captain Marvel',2019,'mcu',['iw'],[],'شاهده بعد Infinity War وقبل Endgame.'],
+['eg','Avengers: Endgame',2019,'mcu',['iw','cm','amw'],['i2','th2'],'الأفضل تكون شفت كل الأفلام السابقة.'],
+['ffh','Spider-Man: Far From Home',2019,'mcu',['eg','hc'],[]],
+['wv','WandaVision',2021,'mcu',['eg'],[],'','s'],
+['tf','The Falcon and the Winter Soldier',2021,'mcu',['eg'],[],'','s'],
+['lk','Loki (الموسم 1)',2021,'mcu',['eg'],[],'','s'],
+['bw','Black Widow',2021,'mcu',['cw'],['eg'],'أحداثه بين Civil War و Infinity War، لكن الأفضل تشوفه بعد Endgame.'],
+['sc','Shang-Chi and the Legend of the Ten Rings',2021,'mcu',[],['eg']],
+['et','Eternals',2021,'mcu',['eg'],[]],
+['hk','Hawkeye',2021,'mcu',['eg'],[],'','s'],
+['nwh','Spider-Man: No Way Home',2021,'mcu',['hc','ffh','ds'],['sm1','sm2','sm3','asm1','asm2'],'لا تفوت أفلام سبايدرمان القديمة (سام ريمي وأندرو غارفيلد) عشان تستمتع فيه كامل.'],
+['mom','Doctor Strange in the Multiverse of Madness',2022,'mcu',['ds','wv'],['nwh']],
+['mm','Ms. Marvel',2022,'mcu',[],['cm'],'','s'],
+['tlt','Thor: Love and Thunder',2022,'mcu',['rag','eg'],['gg','th2']],
+['bpw','Black Panther: Wakanda Forever',2022,'mcu',['bp','eg']],
+['am3','Ant-Man and the Wasp: Quantumania',2023,'mcu',['amw','eg'],['lk'],'Loki الموسم 1 يعرّفك على Kang.'],
+['gg3','Guardians of the Galaxy Vol. 3',2023,'mcu',['gg2','eg'],['tlt']],
+['mar','The Marvels',2023,'mcu',['cm','wv','mm']],
+['dw','Deadpool & Wolverine',2024,'mcu',['dp','dp2'],['lk','lg','x1','xo'],'يفيد تشوف Loki الموسم 1 (يشرح TVA) و Logan.'],
+['bnw','Captain America: Brave New World',2025,'mcu',['hulk','cw','tf'],['et']],
+['tb','Thunderbolts*',2025,'mcu',['bw','tf'],['hk','bnw','am']],
+['ff','The Fantastic Four: First Steps',2025,'mcu',[],[],'مستقل تماماً ويحصل في كون موازٍ.'],
+['bnd','Spider-Man: Brand New Day',2026,'mcu',['nwh'],['hc','ffh'],'موعده المعلن 31 يوليو 2026.'],
+['dd','Avengers: Doomsday',2026,'mcu',['eg','ff'],['tb','dw','bpw','lk','x1','dofp'],'موعده 18 ديسمبر 2026. المتطلبات بحسب التوقعات فقط.'],
+['x1','X-Men',2000,'fox',[],[]],
+['x2','X2: X-Men United',2003,'fox',['x1'],[]],
+['x3','X-Men: The Last Stand',2006,'fox',['x2'],[]],
+['xo','X-Men Origins: Wolverine',2009,'fox',[],['x3']],
+['fc','X-Men: First Class',2011,'fox',[],[],'قصة سابقة (Prequel) ومستقلة.'],
+['wo','The Wolverine',2013,'fox',['x3'],['xo']],
+['dofp','X-Men: Days of Future Past',2014,'fox',['fc'],['x1','x2','x3','wo'],'يجمع الجيلين القديم والجديد.'],
+['dp','Deadpool',2016,'fox',[],[]],
+['xa','X-Men: Apocalypse',2016,'fox',['dofp'],[]],
+['lg','Logan',2017,'fox',[],['wo','dofp'],'شبه مستقل.'],
+['dp2','Deadpool 2',2018,'fox',['dp'],[]],
+['dpx','X-Men: Dark Phoenix',2019,'fox',['xa'],[]],
+['nm','The New Mutants',2020,'fox',[],[]],
+['sm1','Spider-Man',2002,'spider',[],[]],
+['sm2','Spider-Man 2',2004,'spider',['sm1'],[]],
+['sm3','Spider-Man 3',2007,'spider',['sm2'],[]],
+['asm1','The Amazing Spider-Man',2012,'spider',[],[]],
+['asm2','The Amazing Spider-Man 2',2014,'spider',['asm1'],[]],
+['sv1','Spider-Man: Into the Spider-Verse',2018,'spider',[],[]],
+['sv2','Spider-Man: Across the Spider-Verse',2023,'spider',['sv1'],[]],
+['v1','Venom',2018,'ssu',[],[]],
+['v2','Venom: Let There Be Carnage',2021,'ssu',['v1'],[]],
+['mo','Morbius',2022,'ssu',[],[],'مستقل.'],
+['mw','Madame Web',2024,'ssu',[],[],'مستقل.'],
+['v3','Venom: The Last Dance',2024,'ssu',['v2'],[]],
+['kr','Kraven the Hunter',2024,'ssu',[],[],'مستقل.'],
+['bl1','Blade',1998,'old',[],[]],
+['bl2','Blade II',2002,'old',['bl1'],[]],
+['bl3','Blade: Trinity',2004,'old',['bl2'],[]],
+['dar','Daredevil',2003,'old',[],[]],
+['ele','Elektra',2005,'old',[],['dar']],
+['pu','The Punisher',2004,'old',[],[]],
+['puw','Punisher: War Zone',2008,'old',[],[],'مستقل ولا يتبع فلم 2004.'],
+['f1','Fantastic Four',2005,'old',[],[]],
+['f2','Fantastic Four: Rise of the Silver Surfer',2007,'old',['f1'],[]],
+['gr','Ghost Rider',2007,'old',[],[]],
+['gr2','Ghost Rider: Spirit of Vengeance',2011,'old',[],['gr']],
+['f3','Fantastic Four',2015,'old',[],[],'ريبوت مستقل.']
+];
+var U={all:'الكل',mcu:'MCU',fox:'إكس مين وديدبول (فوكس)',spider:'سبايدرمان (سوني)',ssu:'عالم فينوم (سوني)',old:'أفلام قديمة'};
+var M={},I={};D.forEach(function(d,i){M[d[0]]=d;I[d[0]]=i});
+var cur='all',sel=null,full=true;
+function $(i){return document.getElementById(i)}
+function cmp(a,b){return M[a][2]-M[b][2]||I[a]-I[b]}
+function closure(id){var s={},st=M[id][4].slice();while(st.length){var x=st.pop();if(!s[x]){s[x]=1;M[x][4].forEach(function(y){st.push(y)})}}return Object.keys(s).sort(cmp)}
+function chips(){$('chips').innerHTML='';Object.keys(U).forEach(function(k){var b=document.createElement('button');b.className='chip'+(k==cur?' on':'');b.textContent=U[k];b.onclick=function(){cur=k;chips();list()};$('chips').appendChild(b)})}
+function list(){var t=$('q').value.trim().toLowerCase(),L=$('list');L.innerHTML='';
+D.filter(function(d){return !d[7]&&(cur=='all'||d[3]==cur)&&(!t||d[1].toLowerCase().indexOf(t)>-1)}).sort(function(a,b){return a[2]-b[2]||I[a[0]]-I[b[0]]}).forEach(function(d){
+var b=document.createElement('button');b.className='m'+(sel==d[0]?' on':'');b.innerHTML='<b></b><small></small>';b.firstChild.textContent=d[1];b.lastChild.textContent=d[2]+' · '+U[d[3]];b.onclick=function(){pick(d[0],true)};L.appendChild(b)})}
+function item(id){var d=M[id],e=document.createElement('div');e.className='it';var s=d[7]?'<span class="tag">مسلسل</span>':'';e.innerHTML='<span></span><div><b></b> '+s+'<small class="n"></small></div>';e.firstChild.textContent=d[2];e.querySelector('b').textContent=d[1];e.querySelector('.n').textContent=d[6]||'';if(!d[6])e.querySelector('.n').remove();
+if(!d[7])e.onclick=function(){pick(id,true)};return e}
+function pick(id,scroll){sel=id;try{history.replaceState(null,'','#'+id)}catch(e){}list();render();if(scroll)$('out').scrollIntoView({behavior:'smooth'})}
+function render(){var o=$('out');o.innerHTML='';if(!sel||!M[sel])return;var d=M[sel],r=document.createElement('div');r.className='res';
+r.innerHTML='<h2></h2><div style="color:var(--mu)"></div><div class="note" id="nt"></div><div class="sw row"><label><input type="radio" name="m" id="f1" style="width:auto"> كل شي من الصفر</label><label><input type="radio" name="m" id="f2" style="width:auto"> الأساسي المباشر فقط</label></div><div id="c"></div><div class="row"><button class="b" id="cp">نسخ رابط الفلم</button><span id="ms" style="color:var(--mu);font-size:.85rem"></span></div>';
+r.querySelector('h2').textContent=d[1];r.querySelector('div').textContent=d[2]+' · '+U[d[3]];
+var nt=r.querySelector('#nt');if(d[6])nt.textContent=d[6];else nt.remove();
+o.appendChild(r);$('f1').checked=full;$('f2').checked=!full;$('f1').onchange=function(){full=true;render()};$('f2').onchange=function(){full=false;render()};
+var req=full?closure(sel):M[sel][4].slice().sort(cmp),c=$('c');
+var h=document.createElement('h3');h.className='req';
+if(!req.length){h.textContent='✅ تقدر تبدأ فيه مباشرة، ما يحتاج شي قبله.';c.appendChild(h)}
+else{h.textContent='✅ لازم تشوفه قبله ('+req.length+')';c.appendChild(h);req.forEach(function(x){c.appendChild(item(x))})}
+var op=d[5].filter(function(x){return req.indexOf(x)<0}).sort(cmp);
+if(op.length){var h2=document.createElement('h3');h2.className='opt';h2.textContent='⭐ يفضّل (اختياري)';c.appendChild(h2);op.forEach(function(x){c.appendChild(item(x))})}
+$('cp').onclick=function(){var u=location.href;try{navigator.clipboard.writeText(u).then(function(){$('ms').textContent='تم النسخ ✓'},function(){$('ms').textContent=u})}catch(e){$('ms').textContent=u}}}
+$('q').oninput=list;
+function fromHash(){var h=location.hash.slice(1);if(h&&M[h]&&!M[h][7]){sel=h;list();render()}}
+window.addEventListener('hashchange',fromHash);
+chips();list();fromHash();
+</script>
+</body>
+</html>
